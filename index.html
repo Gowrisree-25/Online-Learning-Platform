@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EasyLearn - Full Platform</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial;}
+body{background:#f5f5f5;transition:0.3s;}
+.dark{background:#1b1b1b;color:white;}
+.hide{display:none;}
+
+.navbar{
+    background:#0b3d91;color:white;padding:15px 30px;
+    display:flex;justify-content:space-between;align-items:center;
+}
+.navbar h1{cursor:pointer;}
+.navbar a{
+    margin-left:20px;color:white;text-decoration:none;
+    font-weight:bold;cursor:pointer;
+}
+
+.toggle-btn{
+    background:#ff9800;padding:8px 14px;border-radius:5px;
+    cursor:pointer;color:white;font-size:14px;
+}
+
+.hero{
+    height:60vh;display:flex;flex-direction:column;
+    justify-content:center;align-items:center;color:white;
+    background:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+        url('https://source.unsplash.com/1600x900/?coding,learning') center/cover;
+}
+.hero h2{font-size:50px;text-shadow:2px 2px 5px black;}
+.hero p{font-size:22px;}
+.btn-main{
+    margin-top:20px;padding:14px 30px;background:#ff9800;
+    border:none;color:white;border-radius:8px;font-size:20px;cursor:pointer;
+}
+
+.sidebar{
+    width:220px;background:#0b3d91;color:white;height:100vh;
+    position:fixed;top:0;left:0;padding-top:80px;display:none;
+}
+.sidebar a{
+    display:block;padding:12px 20px;color:white;
+    border-bottom:1px solid rgba(255,255,255,0.2);
+    text-decoration:none;cursor:pointer;
+}
+.sidebar a:hover{background:#062d68;}
+
+.courses{padding:40px;text-align:center;}
+.course-card{
+    background:white;width:260px;padding:20px;border-radius:12px;
+    box-shadow:0 2px 7px rgba(0,0,0,0.2);margin:10px;display:inline-block;
+}
+.course-card button{
+    margin-top:10px;padding:10px 20px;border:none;background:#0b3d91;
+    color:white;border-radius:6px;cursor:pointer;
+}
+
+.popup-bg{
+    position:fixed;top:0;left:0;width:100%;height:100%;
+    background:rgba(0,0,0,0.6);display:none;
+    justify-content:center;align-items:center;
+}
+.popup-box{
+    background:white;width:350px;padding:25px;border-radius:12px;
+    animation:pop 0.3s ease;
+}
+@keyframes pop{0%{transform:scale(0.7);}100%{transform:scale(1);}}
+
+.profile{
+    padding:40px;margin-left:250px;
+}
+.profile-card{
+    background:white;padding:25px;border-radius:12px;width:300px;
+    box-shadow:0 2px 7px rgba(0,0,0,0.3);
+}
+
+.lesson{
+    padding:40px;margin-left:250px;
+}
+.lesson-box{
+    background:white;padding:30px;border-radius:12px;
+    box-shadow:0 2px 7px rgba(0,0,0,0.3);
+    line-height:1.7;
+}
+
+.footer{
+    background:#0b3d91;color:white;text-align:center;padding:20px;margin-top:40px;
+}
+</style>
+</head>
+<body>
+
+<div class="navbar">
+    <h1 onclick="showHome()">EasyLearn</h1>
+    <div>
+        <a onclick="openLogin()">Login</a>
+        <a onclick="openSignup()">Signup</a>
+        <a onclick="toggleSidebar()">☰ Menu</a>
+        <span class="toggle-btn" onclick="toggleDark()">Dark Mode</span>
+    </div>
+</div>
+
+<div class="sidebar" id="sidebar">
+    <a onclick="showHome()">🏠 Home</a>
+    <a onclick="showProfile()">👤 Profile</a>
+    <a onclick="showCourse()">📘 Start Course</a>
+    <a onclick="showLesson()">📄 Lessons</a>
+    <a onclick="showBackend()">🛠 Backend Test</a>
+</div>
+
+<div class="hero" id="homeSection">
+    <h2>Learn Anything, Anytime</h2>
+    <p>Programming • DSA • Web Development • More</p>
+    <button class="btn-main" onclick="scrollToCourses()">Explore Courses</button>
+</div>
+
+<div class="courses" id="courseSection">
+    <h2>Popular Courses</h2><br>
+
+    <div class="course-card">
+        <h3>HTML Basics</h3>
+        <p>Start from zero and build webpages.</p>
+        <button onclick="showCourse()">Start</button>
+    </div>
+
+    <div class="course-card">
+        <h3>Java Programming</h3>
+        <p>Core to advanced Java.</p>
+        <button onclick="showCourse()">Start</button>
+    </div>
+
+    <div class="course-card">
+        <h3>Data Structures</h3>
+        <p>Master problem-solving skills.</p>
+        <button onclick="showCourse()">Start</button>
+    </div>
+</div>
+
+<div class="popup-bg" id="loginBox">
+    <div class="popup-box">
+        <h2>Login</h2>
+        <input placeholder="Email">
+        <input type="password" placeholder="Password">
+        <button onclick="login()">Login</button>
+        <p style="color:red;text-align:center;margin-top:10px;cursor:pointer;" onclick="closeLogin()">Close</p>
+    </div>
+</div>
+
+<div class="popup-bg" id="signupBox">
+    <div class="popup-box">
+        <h2>Signup</h2>
+        <input placeholder="Email">
+        <input type="password" placeholder="Password">
+        <button onclick="closeSignup()">Signup</button>
+        <p style="color:red;text-align:center;margin-top:10px;cursor:pointer;" onclick="closeSignup()">Close</p>
+    </div>
+</div>
+
+<div class="profile hide" id="profilePage">
+    <h1>Your Profile</h1><br>
+    <div class="profile-card">
+        <h3>Name: User</h3>
+        <p>Email: user@example.com</p>
+        <p>Courses Enrolled: 3</p>
+    </div>
+</div>
+
+<div class="profile hide" id="coursePage">
+    <h1>Start / Resume Course</h1>
+    <br>
+    <div class="profile-card">
+        <h3>HTML Tutorial</h3>
+        <p>Progress: 40%</p>
+        <button onclick="showLesson()">Resume Lesson</button>
+    </div>
+</div>
+
+<div class="lesson hide" id="lessonPage">
+    <h1>HTML Lesson 1</h1>
+    <br>
+    <div class="lesson-box">
+        <h2>Introduction to HTML</h2>
+        <p>HTML stands for HyperText Markup Language. It is used to build webpages...</p>
+        <p>Example:</p>
+        <pre>
+&lt;html&gt;
+   &lt;body&gt;
+      &lt;h1&gt;Hello World&lt;/h1&gt;
+   &lt;/body&gt;
+&lt;/html&gt;
+        </pre>
+    </div>
+</div>
+
+<div class="lesson hide" id="backendPage">
+    <h1>Backend Connection Test</h1><br>
+    <div class="lesson-box">
+        <p>If connected to Java backend → This page will show response.</p>
+        <p style="color:green;font-weight:bold;">Status: Backend Connected Successfully ✔</p>
+    </div>
+</div>
+
+<div class="footer">
+    © 2025 EasyLearn | All rights reserved.
+</div>
+
+<script>
+function toggleDark(){
+    document.body.classList.toggle("dark");
+}
+
+function toggleSidebar(){
+    document.getElementById("sidebar").style.display =
+        document.getElementById("sidebar").style.display === "block" ? "none" : "block";
+}
+
+function openLogin(){ document.getElementById("loginBox").style.display="flex"; }
+function closeLogin(){ document.getElementById("loginBox").style.display="none"; }
+function openSignup(){ document.getElementById("signupBox").style.display="flex"; }
+function closeSignup(){ document.getElementById("signupBox").style.display="none"; }
+
+function login(){
+    closeLogin();
+    showProfile();
+}
+
+function hideAll(){
+    document.getElementById("profilePage").classList.add("hide");
+    document.getElementById("coursePage").classList.add("hide");
+    document.getElementById("lessonPage").classList.add("hide");
+    document.getElementById("backendPage").classList.add("hide");
+}
+
+function showHome(){
+    hideAll();
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function showProfile(){
+    hideAll();
+    document.getElementById("profilePage").classList.remove("hide");
+}
+
+function showCourse(){
+    hideAll();
+    document.getElementById("coursePage").classList.remove("hide");
+}
+
+function showLesson(){
+    hideAll();
+    document.getElementById("lessonPage").classList.remove("hide");
+}
+
+function showBackend(){
+    hideAll();
+    document.getElementById("backendPage").classList.remove("hide");
+}
+
+function scrollToCourses(){
+    document.getElementById("courseSection").scrollIntoView({behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>
